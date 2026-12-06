@@ -137,6 +137,9 @@
   .gifts__head, .home .sc-wrap { position: relative; }
   .gift:nth-of-type(odd) .deco { right: -17%; bottom: -1.2rem; }
   .gift:nth-of-type(odd) .gift__note { padding-right: 14%; }
+  .gift:nth-of-type(even) .deco { left: -17%; bottom: -1.2rem; }
+  .gift:nth-of-type(even) .gift__note { padding-left: 14%; }
+  .home { position: relative; }
   .flake { position: absolute; width: 22px; height: 22px; opacity: .5; color: var(--cream); }
 
   /* 4 · Casa */
@@ -243,6 +246,7 @@
       </div>
     </div>
     <div class="hero__copy enter enter--4">
+      <img class="deco" src="assets/deco/08.webp" alt="" loading="lazy" style="right:-2%;bottom:calc(100% - .4rem);width:clamp(6rem,32vw,10rem);animation-delay:-1.2s">
       <p class="hero__love">mi amor,</p>
       <p class="hero__note">hice esto solo para ti. Bájalo despacio.</p>
     </div>
@@ -252,6 +256,7 @@
   <section data-sc-act="pin" data-sc-span="2.4">
     <div data-sc-stage class="year">
       <img class="deco" src="assets/deco/02.webp" alt="" loading="lazy" style="top:9%;right:7%;animation-delay:-0s">
+      <img class="deco" src="assets/deco/11.webp" alt="" loading="lazy" style="bottom:7%;right:8%;animation-delay:-3.2s">
       <img class="deco" src="assets/deco/04.webp" alt="" loading="lazy" style="bottom:7%;left:6%;animation-delay:-2s">
       <p class="year__line" data-sc-cue="0 0.3 0">Este año tuvo días buenos y días difíciles.</p>
       <p class="year__line" data-sc-cue="0.26 0.54">En todos, de alguna forma, <em>estabas tú.</em></p>
@@ -273,11 +278,11 @@
         <img class="deco" src="assets/deco/01.webp" alt="" loading="lazy" style="top:-.5rem;right:0;width:clamp(5rem,24vw,8.5rem);animation-delay:-1s">
       </div>
       <figure class="gift" data-sc-in><div class="gift__box"><svg class="gift__bow"><use href="#bow"/></svg><div class="gift__pic"><div class="gift__ribbon"></div><img class="foto" src="fotos/01.jpg" width="810" height="1080" alt="" loading="lazy"></div></div><p class="gift__note">Nosotros, mi foto favorita.</p><img class="deco" src="assets/deco/03.webp" alt="" loading="lazy" style="animation-delay:-3s"></figure>
-      <figure class="gift" data-sc-in><div class="gift__box"><svg class="gift__bow"><use href="#bow"/></svg><div class="gift__pic"><div class="gift__ribbon"></div><img class="foto" src="fotos/02.jpg" width="810" height="1080" alt="" loading="lazy"></div></div><p class="gift__note">Tu risa cuando no puedes parar.</p></figure>
+      <figure class="gift" data-sc-in><div class="gift__box"><svg class="gift__bow"><use href="#bow"/></svg><div class="gift__pic"><div class="gift__ribbon"></div><img class="foto" src="fotos/02.jpg" width="810" height="1080" alt="" loading="lazy"></div></div><p class="gift__note">Tu risa cuando no puedes parar.</p><img class="deco" src="assets/deco/12.webp" alt="" loading="lazy" style="animation-delay:-2.2s"></figure>
       <figure class="gift" data-sc-in><div class="gift__box"><svg class="gift__bow"><use href="#bow"/></svg><div class="gift__pic"><div class="gift__ribbon"></div><img class="foto" src="fotos/03.jpg" width="810" height="1080" alt="" loading="lazy"></div></div><p class="gift__note">Los planes que salieron mal y aun así fueron perfectos.</p><img class="deco" src="assets/deco/06.webp" alt="" loading="lazy" style="animation-delay:-1.5s"></figure>
-      <figure class="gift" data-sc-in><div class="gift__box"><svg class="gift__bow"><use href="#bow"/></svg><div class="gift__pic"><div class="gift__ribbon"></div><img class="foto" src="fotos/04.jpg" width="1080" height="810" alt="" loading="lazy"></div></div><p class="gift__note">Cualquier lugar, si es contigo.</p></figure>
+      <figure class="gift" data-sc-in><div class="gift__box"><svg class="gift__bow"><use href="#bow"/></svg><div class="gift__pic"><div class="gift__ribbon"></div><img class="foto" src="fotos/04.jpg" width="1080" height="810" alt="" loading="lazy"></div></div><p class="gift__note">Cualquier lugar, si es contigo.</p><img class="deco" src="assets/deco/10.webp" alt="" loading="lazy" style="animation-delay:-0.6s"></figure>
       <figure class="gift" data-sc-in><div class="gift__box"><svg class="gift__bow"><use href="#bow"/></svg><div class="gift__pic"><div class="gift__ribbon"></div><img class="foto" src="fotos/05.jpg" width="810" height="1080" alt="" loading="lazy"></div></div><p class="gift__note">Las fotos que nunca subimos a ningún lado.</p><img class="deco" src="assets/deco/07.webp" alt="" loading="lazy" style="animation-delay:-3.5s"></figure>
-      <figure class="gift" data-sc-in><div class="gift__box"><svg class="gift__bow"><use href="#bow"/></svg><div class="gift__pic"><div class="gift__ribbon"></div><video class="foto" width="576" height="1024" src="fotos/06.mp4" poster="fotos/06-poster.jpg" playsinline preload="metadata" onended="this.nextElementSibling.hidden=false"></video><button class="gift__play" type="button" aria-label="Ver el video" onclick="const v=this.previousElementSibling;v.controls=true;v.play();this.hidden=true">&#9654;</button></div></div><p class="gift__note">Esta, solo porque sí.</p></figure>
+      <figure class="gift" data-sc-in><div class="gift__box"><svg class="gift__bow"><use href="#bow"/></svg><div class="gift__pic"><div class="gift__ribbon"></div><video class="foto" width="576" height="1024" src="fotos/06.mp4" poster="fotos/06-poster.jpg" playsinline preload="metadata" onended="this.nextElementSibling.hidden=false"></video><button class="gift__play" type="button" aria-label="Ver el video" onclick="const v=this.previousElementSibling;v.controls=true;v.play();this.hidden=true">&#9654;</button></div></div><p class="gift__note">Esta, solo porque sí.</p><img class="deco" src="assets/deco/14.webp" alt="" loading="lazy" style="animation-delay:-2.8s"></figure>
     </div>
   </section>
 
@@ -287,6 +292,7 @@
       <figure data-sc-reveal="up" data-sc-reveal-at="0.1 0.5">
         <img src="assets/snoopy.webp" width="809" height="1003" alt="Snoopy poniendo la estrella en el árbol de Navidad">
       </figure>
+      <img class="deco" src="assets/deco/15.webp" alt="" loading="lazy" style="left:0;bottom:calc(-18svh + 1rem);width:clamp(5.5rem,28vw,9rem);animation-delay:-1.8s">
       <h2 class="display" data-sc-in>Contigo, cualquier lugar se siente como casa.</h2>
       <img class="deco" src="assets/deco/05.webp" alt="" loading="lazy" style="right:0;bottom:-1rem;animation-delay:-2.5s">
     </div>
@@ -297,6 +303,7 @@
     <div data-sc-stage class="letter-stage">
       <div class="letter-stage__glow" aria-hidden="true"></div>
       <p class="ask">Tengo algo más para ti.</p>
+      <img class="deco" src="assets/deco/09.webp" alt="" loading="lazy" style="left:5%;bottom:4%;animation-delay:-0.9s">
       <div class="envelope" aria-hidden="true">
         <img src="assets/sobre/01.webp" width="640" height="900" alt="">
         <img src="assets/sobre/02.webp" width="640" height="900" alt="">
@@ -413,6 +420,7 @@ const snow = document.querySelector('.snow');
   const sec = document.querySelector('.letter');
   const stage = sec.querySelector('.letter-stage');
   const ask = sec.querySelector('.ask');
+  const house = sec.querySelector('.deco');
   const env = sec.querySelector('.envelope');
   const frames = [...env.querySelectorAll('img')];
   const paper = sec.querySelector('.paper');
@@ -469,6 +477,7 @@ const snow = document.querySelector('.snow');
     const r = seg(p, 0.68, 0.98);                    // lectura
 
     ask.style.opacity = 1 - a;
+    if (house) house.style.opacity = 1 - a;
     ask.style.transform = reduceMotion ? '' : `translateY(${-16 * a}px)`;
 
     const i = Math.floor(t), f = t - i;
