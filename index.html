@@ -115,9 +115,16 @@
   }
   .gift:nth-of-type(even) .gift__box { rotate: 1.4deg; }
   .gift__bow { position: absolute; left: 50%; top: -34px; width: 92px; height: 40px; translate: -50% 0; z-index: 3; }
-  .gift__pic { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 3px; background: radial-gradient(circle at 50% 40%, #7a1820, var(--maroon) 75%); }
+  .gift__pic { position: relative; min-height: 8rem; overflow: hidden; border-radius: 3px; background: radial-gradient(circle at 50% 40%, #7a1820, var(--maroon) 75%); }
   .gift__ribbon { position: absolute; top: 0; bottom: 0; left: 50%; width: 12px; translate: -50% 0; background: var(--red); opacity: .85; }
-  .gift__pic .foto { z-index: 2; height: 118%; top: -9%; }
+  .gift__pic .foto { position: relative; z-index: 2; display: block; width: 100%; height: auto; }  /* el marco toma la forma de cada foto */
+  .gift__play {
+    position: absolute; z-index: 3; left: 50%; top: 50%; translate: -50% -50%;
+    width: 4.2rem; height: 4.2rem; border: 0; border-radius: 50%; cursor: pointer;
+    background: rgba(246,230,204,.92); color: var(--wax); font-size: 1.6rem; padding-left: .3rem;
+    box-shadow: 0 8px 20px -6px rgba(0,0,0,.6);
+  }
+  .gift__play[hidden] { display: none; }
   .gift__note {
     font-family: "Caveat", cursive; font-weight: 500; font-size: 1.7rem; line-height: 1.15;
     margin: 1rem .25rem 0; color: var(--cream);
@@ -127,11 +134,8 @@
 
   /* 4 · Casa */
   .home { padding-block: 6svh 18svh; }
-  .home figure {
-    position: relative; margin: 0 0 2.2rem; aspect-ratio: 3 / 4; overflow: hidden;
-    border: 10px solid var(--pine); border-radius: 50% 50% 6px 6px / 38% 38% 6px 6px;
-    background: radial-gradient(circle at 50% 40%, #3c6a4e, var(--pine) 70%);
-  }
+  .home figure { margin: 0 auto 2.2rem; width: min(86%, 26rem); }
+  .home figure img { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 24px rgba(0,0,0,.45)); }
   .home h2 { font-size: clamp(2.8rem, 13vw, 5rem); margin: 0; max-width: 12ch; text-wrap: balance; }
 
   /* 5 · La carta */
@@ -246,7 +250,7 @@
     </div>
   </section>
 
-  <!-- 3 · Nuestro año. FOTOS: fotos/01.jpg a fotos/06.jpg. Cambia las frases si quieres. -->
+  <!-- 3 · Nuestro año. FOTOS: fotos/01.jpg a 05.jpg y el video fotos/06.mp4. Cambia las frases si quieres. -->
   <section class="gifts" data-sc-act="flow">
     <svg class="flake" style="top:14%;right:8%"><use href="#flake"/></svg>
     <svg class="flake" style="top:38%;left:5%;width:16px;height:16px"><use href="#flake"/></svg>
@@ -257,20 +261,20 @@
         <h2 class="display">Nuestro año.</h2>
         <p>Los regalos que ya me diste, uno por uno.</p>
       </div>
-      <figure class="gift" data-sc-in><div class="gift__box"><svg class="gift__bow"><use href="#bow"/></svg><div class="gift__pic"><div class="gift__ribbon"></div><img class="foto" src="fotos/01.jpg" alt="" onerror="this.remove()"></div></div><p class="gift__note">Nosotros, mi foto favorita.</p></figure>
-      <figure class="gift" data-sc-in><div class="gift__box"><svg class="gift__bow"><use href="#bow"/></svg><div class="gift__pic"><div class="gift__ribbon"></div><img class="foto" src="fotos/02.jpg" alt="" onerror="this.remove()"></div></div><p class="gift__note">Tu risa cuando no puedes parar.</p></figure>
-      <figure class="gift" data-sc-in><div class="gift__box"><svg class="gift__bow"><use href="#bow"/></svg><div class="gift__pic"><div class="gift__ribbon"></div><img class="foto" src="fotos/03.jpg" alt="" onerror="this.remove()"></div></div><p class="gift__note">Los planes que salieron mal y aun así fueron perfectos.</p></figure>
-      <figure class="gift" data-sc-in><div class="gift__box"><svg class="gift__bow"><use href="#bow"/></svg><div class="gift__pic"><div class="gift__ribbon"></div><img class="foto" src="fotos/04.jpg" alt="" onerror="this.remove()"></div></div><p class="gift__note">Cualquier lugar, si es contigo.</p></figure>
-      <figure class="gift" data-sc-in><div class="gift__box"><svg class="gift__bow"><use href="#bow"/></svg><div class="gift__pic"><div class="gift__ribbon"></div><img class="foto" src="fotos/05.jpg" alt="" onerror="this.remove()"></div></div><p class="gift__note">Las fotos que nunca subimos a ningún lado.</p></figure>
-      <figure class="gift" data-sc-in><div class="gift__box"><svg class="gift__bow"><use href="#bow"/></svg><div class="gift__pic"><div class="gift__ribbon"></div><img class="foto" src="fotos/06.jpg" alt="" onerror="this.remove()"></div></div><p class="gift__note">Esta, solo porque sí.</p></figure>
+      <figure class="gift" data-sc-in><div class="gift__box"><svg class="gift__bow"><use href="#bow"/></svg><div class="gift__pic"><div class="gift__ribbon"></div><img class="foto" src="fotos/01.jpg" width="810" height="1080" alt="" loading="lazy"></div></div><p class="gift__note">Nosotros, mi foto favorita.</p></figure>
+      <figure class="gift" data-sc-in><div class="gift__box"><svg class="gift__bow"><use href="#bow"/></svg><div class="gift__pic"><div class="gift__ribbon"></div><img class="foto" src="fotos/02.jpg" width="810" height="1080" alt="" loading="lazy"></div></div><p class="gift__note">Tu risa cuando no puedes parar.</p></figure>
+      <figure class="gift" data-sc-in><div class="gift__box"><svg class="gift__bow"><use href="#bow"/></svg><div class="gift__pic"><div class="gift__ribbon"></div><img class="foto" src="fotos/03.jpg" width="810" height="1080" alt="" loading="lazy"></div></div><p class="gift__note">Los planes que salieron mal y aun así fueron perfectos.</p></figure>
+      <figure class="gift" data-sc-in><div class="gift__box"><svg class="gift__bow"><use href="#bow"/></svg><div class="gift__pic"><div class="gift__ribbon"></div><img class="foto" src="fotos/04.jpg" width="1080" height="810" alt="" loading="lazy"></div></div><p class="gift__note">Cualquier lugar, si es contigo.</p></figure>
+      <figure class="gift" data-sc-in><div class="gift__box"><svg class="gift__bow"><use href="#bow"/></svg><div class="gift__pic"><div class="gift__ribbon"></div><img class="foto" src="fotos/05.jpg" width="810" height="1080" alt="" loading="lazy"></div></div><p class="gift__note">Las fotos que nunca subimos a ningún lado.</p></figure>
+      <figure class="gift" data-sc-in><div class="gift__box"><svg class="gift__bow"><use href="#bow"/></svg><div class="gift__pic"><div class="gift__ribbon"></div><video class="foto" width="576" height="1024" src="fotos/06.mp4" poster="fotos/06-poster.jpg" playsinline preload="metadata" onended="this.nextElementSibling.hidden=false"></video><button class="gift__play" type="button" aria-label="Ver el video" onclick="const v=this.previousElementSibling;v.controls=true;v.play();this.hidden=true">&#9654;</button></div></div><p class="gift__note">Esta, solo porque sí.</p></figure>
     </div>
   </section>
 
-  <!-- 4 · Casa. FOTO: fotos/07.jpg -->
+  <!-- 4 · Casa -->
   <section class="home" data-sc-act="flow">
     <div class="sc-wrap">
       <figure data-sc-reveal="up" data-sc-reveal-at="0.1 0.5">
-        <img class="foto" src="fotos/07.jpg" alt="" onerror="this.remove()">
+        <img src="assets/snoopy.webp" width="809" height="1003" alt="Snoopy poniendo la estrella en el árbol de Navidad">
       </figure>
       <h2 class="display" data-sc-in>Contigo, cualquier lugar se siente como casa.</h2>
     </div>
@@ -378,7 +382,6 @@ const snow = document.querySelector('.snow');
 (() => {
   if (reduceMotion) return;
   const boxes = [...document.querySelectorAll('.gift__box')];
-  const pics = boxes.map(b => b.querySelector('.gift__pic'));
   const tick = () => {
     const vh = innerHeight;
     boxes.forEach((b, i) => {
@@ -386,8 +389,6 @@ const snow = document.querySelector('.snow');
       if (r.bottom < -100 || r.top > vh + 100) return;
       const t = (r.top + r.height / 2 - vh / 2) / vh;      // -1..1 alrededor del centro de pantalla
       b.style.transform = `translateY(${t * (i % 2 ? 26 : -26)}px)`;
-      const img = pics[i].querySelector('.foto');
-      if (img) img.style.transform = `translateY(${t * -7}%)`;
     });
     requestAnimationFrame(tick);
   };
