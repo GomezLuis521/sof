@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a0305">
+<title>Feliz Navidad, mi amor</title>
+<meta name="description" content="Un regalo de Navidad hecho solo para ti.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%235b1219'/><circle cx='16' cy='15' r='8' fill='%23f6e6cc'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@200;300;500&family=Caveat:wght@500;600&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  :root {
+    --sc-canvas:     #1a0305;
+    --sc-surface:    #4a0e14;
+    --sc-ink:        #f6e6cc;
+    --sc-ink-soft:   #dcc6a6;
+    --sc-accent:     #f2b14c;
+    --sc-accent-ink: #2a0406;
+    --sc-font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+    --sc-font-text:    "Figtree", system-ui, sans-serif;
+
+    --red: #c4121a;
+    --maroon: #5b1219;
+    --pine: #1f4a33;
+    --cream: #f6e6cc;
+    --paper: #fbf4e6;
+    --paper-ink: #2b1a12;
+    --wax: #b0121b;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  ::selection { background: var(--cream); color: var(--maroon); }
+  html { scrollbar-color: #7a2129 var(--sc-canvas); }
+  body { overflow-x: clip; }
+  /* Un solo fondo para toda la página, el mismo rojo de la portada. Fijo: no hay cortes entre secciones. */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(ellipse 75% 65% at 50% 42%, #9a0207 0%, #6a0206 38%, #33020a 72%, #1a0305 100%);
+  }
+  main { position: relative; z-index: 1; }
+  .snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+  .mark {
+    position: absolute; z-index: 4; top: max(1rem, env(safe-area-inset-top)); left: var(--sc-gutter);
+    font: 500 .8125rem/1 var(--sc-font-text); letter-spacing: .02em; color: var(--sc-ink-soft); margin: 0;
+  }
+  .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .display { font-family: var(--sc-font-display); font-weight: 300; letter-spacing: -0.01em; line-height: .95; }
+
+  /* 1 · Portada: la bola de nieve */
+  .hero {
+    position: relative; min-height: 100svh; overflow: hidden; isolation: isolate;
+    display: flex; flex-direction: column; align-items: center;
+    padding: calc(max(1rem, env(safe-area-inset-top)) + 2.4rem) var(--sc-gutter) max(2rem, env(safe-area-inset-bottom));
+  }
+  .hero__cover { display: none; }
+  .hero__lights {
+    position: absolute; inset: -10% -10%; z-index: 0; pointer-events: none; filter: blur(3px);
+    background:
+      radial-gradient(circle at 12% 30%, rgba(242,177,76,.45) 0 1.6%, transparent 4.5%),
+      radial-gradient(circle at 86% 22%, rgba(242,177,76,.35) 0 2.2%, transparent 6%),
+      radial-gradient(circle at 78% 64%, rgba(255,120,90,.30) 0 3%, transparent 8%),
+      radial-gradient(circle at 18% 72%, rgba(242,177,76,.30) 0 2.6%, transparent 7%),
+      radial-gradient(circle at 50% 12%, rgba(255,210,150,.25) 0 1.4%, transparent 4%),
+      radial-gradient(circle at 92% 88%, rgba(242,177,76,.35) 0 1.8%, transparent 5%);
+  }
+  .hero h1 {
+    position: relative; z-index: 1; margin: 0; width: 100%; text-align: center;
+    font-family: var(--sc-font-display); font-weight: 200; text-transform: uppercase;
+    color: var(--cream); line-height: .8; letter-spacing: -0.01em;
+  }
+  .hero h1 span { display: block; width: max-content; margin-inline: auto; white-space: nowrap; }
+  .hero h1 .l1 { font-size: 46vw; }
+  .hero h1 .l2 { font-size: 34vw; }
+  .globe-wrap { position: relative; z-index: 2; margin-top: -16vw; width: min(80vw, 22rem); }
+  .globe { position: relative; }
+  .globe__ball {
+    position: relative; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+    background: #5e070c;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.7);
+  }
+  .globe__photo { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .globe__base { display: block; width: 78%; margin: -13% auto 0; position: relative; z-index: 3; filter: drop-shadow(0 18px 24px rgba(0,0,0,.55)); }
+  .hero__copy { position: relative; z-index: 2; width: 100%; margin-top: auto; padding-top: 1.4rem; }
+  .hero__love { font-family: "Caveat", cursive; font-weight: 600; font-size: 2.6rem; line-height: 1; margin: 0 0 .4rem; color: var(--cream); }
+  .hero__note { margin: 0; color: var(--sc-ink-soft); font-size: 1rem; line-height: 1.5; max-width: 28ch; }
+
+  .enter { animation: enter 1000ms var(--ease-out) both; }
+  .enter--2 { animation-delay: 110ms; }
+  .enter--3 { animation-delay: 320ms; }
+  .enter--4 { animation-delay: 520ms; }
+  @keyframes enter { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } }
+
+  /* 2 · El año: la única parte por "capítulos" */
+  .year { display: grid; place-items: center; overflow: hidden; }
+  .year__line {
+    position: absolute; left: var(--sc-gutter); right: var(--sc-gutter); top: 34%;
+    font-family: var(--sc-font-display); font-weight: 300; font-size: clamp(2.6rem, 13vw, 5rem); line-height: .95;
+    margin: 0; text-wrap: balance;
+  }
+  .year__line:nth-of-type(even) { text-align: right; }
+  .year__line em { font-style: normal; color: var(--sc-accent); }
+
+  /* 3 · Nuestro año: regalos que bajan */
+  .gifts { padding-block: 8svh 6svh; position: relative; }
+  .gifts__head h2 { font-size: clamp(3.4rem, 18vw, 7rem); margin: 0 0 .8rem; }
+  .gifts__head p { margin: 0 0 3.4rem; color: var(--sc-ink-soft); max-width: 26ch; line-height: 1.5; }
+  .gift { position: relative; margin: 0 0 4.5rem; width: 82%; }
+  .gift:nth-of-type(even) { margin-left: auto; }
+  .gift__box {
+    position: relative; padding: 10px; background: var(--cream); border-radius: 6px;
+    box-shadow: 0 2px 0 #d9c7a6, 0 10px 18px -8px rgba(0,0,0,.5), 0 40px 60px -24px rgba(0,0,0,.7);
+    rotate: -1.6deg;
+  }
+  .gift:nth-of-type(even) .gift__box { rotate: 1.4deg; }
+  .gift__bow { position: absolute; left: 50%; top: -34px; width: 92px; height: 40px; translate: -50% 0; z-index: 3; }
+  .gift__pic { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 3px; background: radial-gradient(circle at 50% 40%, #7a1820, var(--maroon) 75%); }
+  .gift__ribbon { position: absolute; top: 0; bottom: 0; left: 50%; width: 12px; translate: -50% 0; background: var(--red); opacity: .85; }
+  .gift__pic .foto { z-index: 2; height: 118%; top: -9%; }
+  .gift__note {
+    font-family: "Caveat", cursive; font-weight: 500; font-size: 1.7rem; line-height: 1.15;
+    margin: 1rem .25rem 0; color: var(--cream);
+  }
+  .gift:nth-of-type(even) .gift__note { text-align: right; }
+  .flake { position: absolute; width: 22px; height: 22px; opacity: .5; color: var(--cream); }
+
+  /* 4 · Casa */
+  .home { padding-block: 6svh 18svh; }
+  .home figure {
+    position: relative; margin: 0 0 2.2rem; aspect-ratio: 3 / 4; overflow: hidden;
+    border: 10px solid var(--pine); border-radius: 50% 50% 6px 6px / 38% 38% 6px 6px;
+    background: radial-gradient(circle at 50% 40%, #3c6a4e, var(--pine) 70%);
+  }
+  .home h2 { font-size: clamp(2.8rem, 13vw, 5rem); margin: 0; max-width: 12ch; text-wrap: balance; }
+
+  /* 5 · La carta */
+  .letter-stage { overflow: hidden; }
+  .letter-stage__glow { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 45% at 50% 60%, rgba(242,177,76,.14), transparent 70%); }
+  .ask {
+    position: absolute; left: var(--sc-gutter); right: var(--sc-gutter); top: 15%;
+    font-family: var(--sc-font-display); font-weight: 300; font-size: clamp(2.6rem, 12vw, 4.4rem); line-height: .95;
+    margin: 0; text-align: center; text-wrap: balance;
+  }
+  .envelope {
+    position: absolute; left: 50%; top: 56%;
+    width: min(80vw, 22rem, 52svh * 0.711); aspect-ratio: 640 / 900;
+    translate: -50% -50%;
+  }
+  .envelope img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+  .envelope img:first-child { opacity: 1; }
+  .paper {
+    position: absolute; z-index: 2;
+    left: max(var(--sc-gutter), calc(50% - 15rem)); right: max(var(--sc-gutter), calc(50% - 15rem));
+    top: max(1.25rem, env(safe-area-inset-top)); bottom: max(1.25rem, env(safe-area-inset-bottom));
+    background: var(--paper) url(assets/papel.webp) center / 100% 100%; color: var(--paper-ink); border-radius: 3px;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.65);
+    overflow: hidden; transform-origin: 0 0; opacity: 0;
+  }
+  .paper__view { height: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 2rem, #000 calc(100% - 2.4rem), transparent); mask-image: linear-gradient(transparent, #000 2rem, #000 calc(100% - 2.4rem), transparent); }
+  .paper__text { padding: 2.2rem 1.6rem 3rem; }
+  .paper__text p { font-family: "Caveat", cursive; font-weight: 500; font-size: 1.5rem; line-height: 1.32; margin: 0 0 1.05rem; }
+  .paper__text .sign { margin-top: 1.8rem; font-size: 1.9rem; font-weight: 600; color: var(--wax); }
+
+
+  @media (prefers-reduced-motion: reduce) {
+    .enter { animation-name: fade; }
+    @keyframes fade { from { opacity: 0; } }
+    .snow { display: none; }
+  }
+  @media (min-width: 900px) and (orientation: landscape) {
+    .hero { min-height: 0; padding: 0; display: block; }
+    .hero__cover {
+      display: block; width: 100%; height: auto;
+      -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent), linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+      -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, #000 78%, transparent), linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+      mask-composite: intersect;
+    }
+    .hero h1, .globe-wrap, .hero__copy, .hero__lights, .hero .mark {
+      position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+    }
+    .year__line { left: 12vw; right: 12vw; }
+    .gifts .sc-wrap, .home .sc-wrap { max-width: 60rem; }
+    .gift { width: 46%; }
+    .home .sc-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; }
+    .home figure { margin: 0; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bow" viewBox="0 0 120 50">
+    <path d="M60 30 C40 2 6 4 10 22 C13 36 40 34 60 30 Z" fill="#c4121a"/>
+    <path d="M60 30 C80 2 114 4 110 22 C107 36 80 34 60 30 Z" fill="#c4121a"/>
+    <path d="M60 30 C44 12 22 12 22 22 C22 28 40 30 60 30 Z" fill="#8c0b11"/>
+    <path d="M60 30 C76 12 98 12 98 22 C98 28 80 30 60 30 Z" fill="#8c0b11"/>
+    <path d="M56 30 L44 50 L52 48 L58 34 Z M64 30 L76 50 L68 48 L62 34 Z" fill="#a50f17"/>
+    <rect x="52" y="22" width="16" height="15" rx="5" fill="#e0262e"/>
+  </symbol>
+  <symbol id="flake" viewBox="0 0 24 24">
+    <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none">
+      <path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/>
+      <path d="M9.5 3.8L12 6l2.5-2.2M9.5 20.2L12 18l2.5 2.2"/>
+    </g>
+  </symbol>
+</svg>
+
+<span data-sc-progress></span>
+<canvas class="snow" aria-hidden="true"></canvas>
+<div class="sc-grain" aria-hidden="true"></div>
+<main>
+
+  <!-- 1 · Portada -->
+  <section class="hero" data-sc-act="flow">
+    <!-- Portada en escritorio: assets/portada.webp ya trae el texto -->
+    <img class="hero__cover" src="assets/portada.webp" width="1584" height="672" alt="">
+    <p class="mark">Navidad · 2026</p>
+    <div class="hero__lights" data-sc-parallax="-0.5" aria-hidden="true"></div>
+    <h1 aria-label="Feliz Navidad" data-sc-parallax="-1.8"><span class="l1 enter">Feliz</span> <span class="l2 enter enter--2">Navidad</span></h1>
+    <div class="globe-wrap" data-sc-parallax="1.1">
+      <div class="globe enter enter--3">
+        <div class="globe__ball">
+          <img class="globe__photo" src="assets/globo-portada.webp" width="832" height="832" alt="Bola de nieve con un árbol y una casita">
+        </div>
+        <svg class="globe__base" viewBox="0 0 200 52" aria-hidden="true">
+          <path d="M18 0 H182 L196 44 Q100 56 4 44 Z" fill="#2a0d0a"/>
+          <path d="M14 12 H186 L188 20 H12 Z" fill="#c8913a"/>
+          <path d="M4 44 Q100 56 196 44 L196 48 Q100 60 4 48 Z" fill="#160604"/>
+        </svg>
+      </div>
+    </div>
+    <div class="hero__copy enter enter--4">
+      <p class="hero__love">mi amor,</p>
+      <p class="hero__note">hice esto solo para ti. Bájalo despacio.</p>
+    </div>
+  </section>
+
+  <!-- 2 · El año -->
+  <section data-sc-act="pin" data-sc-span="2.4">
+    <div data-sc-stage class="year">
+      <p class="year__line" data-sc-cue="0 0.3 0">Este año tuvo días buenos y días difíciles.</p>
+      <p class="year__line" data-sc-cue="0.26 0.54">En todos, de alguna forma, <em>estabas tú.</em></p>
+      <p class="year__line" data-sc-cue="0.5 0.78">Por eso este regalo no se envuelve.</p>
+      <p class="year__line" data-sc-cue="0.72 1 0.1 0">Se recorre.</p>
+    </div>
+  </section>
+
+  <!-- 3 · Nuestro año. FOTOS: fotos/01.jpg a fotos/06.jpg. Cambia las frases si quieres. -->
+  <section class="gifts" data-sc-act="flow">
+    <svg class="flake" style="top:14%;right:8%"><use href="#flake"/></svg>
+    <svg class="flake" style="top:38%;left:5%;width:16px;height:16px"><use href="#flake"/></svg>
+    <svg class="flake" style="top:62%;right:12%;width:18px;height:18px"><use href="#flake"/></svg>
+    <svg class="flake" style="top:84%;left:10%"><use href="#flake"/></svg>
+    <div class="sc-wrap">
+      <div class="gifts__head" data-sc-in data-sc-stagger="70">
+        <h2 class="display">Nuestro año.</h2>
+        <p>Los regalos que ya me diste, uno por uno.</p>
+      </div>
+      <figure class="gift" data-sc-in><div class="gift__box"><svg class="gift__bow"><use href="#bow"/></svg><div class="gift__pic"><div class="gift__ribbon"></div><img class="foto" src="fotos/01.jpg" alt="" onerror="this.remove()"></div></div><p class="gift__note">Nosotros, mi foto favorita.</p></figure>
+      <figure class="gift" data-sc-in><div class="gift__box"><svg class="gift__bow"><use href="#bow"/></svg><div class="gift__pic"><div class="gift__ribbon"></div><img class="foto" src="fotos/02.jpg" alt="" onerror="this.remove()"></div></div><p class="gift__note">Tu risa cuando no puedes parar.</p></figure>
+      <figure class="gift" data-sc-in><div class="gift__box"><svg class="gift__bow"><use href="#bow"/></svg><div class="gift__pic"><div class="gift__ribbon"></div><img class="foto" src="fotos/03.jpg" alt="" onerror="this.remove()"></div></div><p class="gift__note">Los planes que salieron mal y aun así fueron perfectos.</p></figure>
+      <figure class="gift" data-sc-in><div class="gift__box"><svg class="gift__bow"><use href="#bow"/></svg><div class="gift__pic"><div class="gift__ribbon"></div><img class="foto" src="fotos/04.jpg" alt="" onerror="this.remove()"></div></div><p class="gift__note">Cualquier lugar, si es contigo.</p></figure>
+      <figure class="gift" data-sc-in><div class="gift__box"><svg class="gift__bow"><use href="#bow"/></svg><div class="gift__pic"><div class="gift__ribbon"></div><img class="foto" src="fotos/05.jpg" alt="" onerror="this.remove()"></div></div><p class="gift__note">Las fotos que nunca subimos a ningún lado.</p></figure>
+      <figure class="gift" data-sc-in><div class="gift__box"><svg class="gift__bow"><use href="#bow"/></svg><div class="gift__pic"><div class="gift__ribbon"></div><img class="foto" src="fotos/06.jpg" alt="" onerror="this.remove()"></div></div><p class="gift__note">Esta, solo porque sí.</p></figure>
+    </div>
+  </section>
+
+  <!-- 4 · Casa. FOTO: fotos/07.jpg -->
+  <section class="home" data-sc-act="flow">
+    <div class="sc-wrap">
+      <figure data-sc-reveal="up" data-sc-reveal-at="0.1 0.5">
+        <img class="foto" src="fotos/07.jpg" alt="" onerror="this.remove()">
+      </figure>
+      <h2 class="display" data-sc-in>Contigo, cualquier lugar se siente como casa.</h2>
+    </div>
+  </section>
+
+  <!-- 5 · La carta. Edita el texto de la carta aquí abajo. -->
+  <section class="letter" data-sc-act="pin" data-sc-span="5.5">
+    <div data-sc-stage class="letter-stage">
+      <div class="letter-stage__glow" aria-hidden="true"></div>
+      <p class="ask">Tengo algo más para ti.</p>
+      <div class="envelope" aria-hidden="true">
+        <img src="assets/sobre/01.webp" width="640" height="900" alt="">
+        <img src="assets/sobre/02.webp" width="640" height="900" alt="">
+        <img src="assets/sobre/03.webp" width="640" height="900" alt="">
+        <img src="assets/sobre/04.webp" width="640" height="900" alt="">
+        <img src="assets/sobre/05.webp" width="640" height="900" alt="">
+        <img src="assets/sobre/06.webp" width="640" height="900" alt="">
+        <img src="assets/sobre/07.webp" width="640" height="900" alt="">
+      </div>
+      <article class="paper" aria-label="Carta">
+        <div class="paper__view"><div class="paper__text">
+          <p>Mi amor:</p>
+          <p>No sabía qué regalarte esta Navidad, así que decidí darte algo que nadie más podría darte: un pedacito de lo que siento cuando estoy contigo.</p>
+          <p>Gracias por este año. Por tu paciencia en mis días grises, por tus abrazos que arreglan cosas que yo no sabía que estaban rotas, y por hacer que lo de todos los días se sienta como una aventura.</p>
+          <p>Me encanta cómo me miras cuando crees que no me doy cuenta. Me encanta tu risa, tus manías y hasta tus enojos. Me encanta que seas tú.</p>
+          <p>No sé todo lo que nos traerá el próximo año, pero sé con quién quiero recibirlo.</p>
+          <p>Feliz Navidad. Te amo hoy, y mañana te voy a amar todavía más.</p>
+          <p class="sign">Siempre tuyo.</p>
+        </div></div>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Cada palabra de la portada ocupa todo el ancho, mida lo que mida la fuente cargada. */
+(() => {
+  const h1 = document.querySelector('.hero h1');
+  const words = [...h1.querySelectorAll('span')];
+  const fit = () => {
+    const wide = innerWidth >= 900;
+    const target = h1.clientWidth * (wide ? 0.94 : 1);
+    words.forEach(w => { w.style.fontSize = '100px'; });
+    if (wide) {
+      const total = words.reduce((n, w) => n + w.offsetWidth, 0) * 1.06;
+      words.forEach(w => { w.style.fontSize = (100 * target / total) + 'px'; });
+    } else {
+      words.forEach(w => { w.style.fontSize = (100 * target / w.offsetWidth) + 'px'; });
+    }
+  };
+  document.fonts.ready.then(fit);
+  addEventListener('resize', fit);
+  fit();
+})();
+
+/* Nieve: decorativa, lineal, se detiene con la pestaña oculta y no existe con movimiento reducido. */
+const snow = document.querySelector('.snow');
+(() => {
+  if (reduceMotion) return;
+  const ctx = snow.getContext('2d');
+  let w, h, flakes = [], running = false;
+  const size = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight;
+    snow.width = w * dpr; snow.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(110, w * h / 9000));
+    flakes = Array.from({ length: n }, () => {
+      const near = Math.random() < .18;                       // copos cercanos: grandes, suaves y rápidos
+      return { x: Math.random() * w, y: Math.random() * h, near,
+        r: near ? 3 + Math.random() * 3.5 : .7 + Math.random() * 1.8,
+        v: near ? .9 + Math.random() * .6 : .2 + Math.random() * .5,
+        k: near ? .55 : .12 + Math.random() * .12, d: Math.random() * 6.28 };
+    });
+  };
+  let lastY = scrollY;
+  const tick = () => {
+    if (document.hidden) { running = false; return; }
+    const dy = scrollY - lastY; lastY = scrollY;
+    ctx.clearRect(0, 0, w, h);
+    for (const f of flakes) {
+      f.y += f.v - dy * f.k; f.d += .01; f.x += Math.sin(f.d) * (f.near ? .6 : .3);
+      if (f.y > h + 10) { f.y = -10; f.x = Math.random() * w; }
+      if (f.y < -10) { f.y = h + 10; f.x = Math.random() * w; }
+      if (f.near) {
+        const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
+        g.addColorStop(0, 'rgba(255,250,244,.75)'); g.addColorStop(1, 'rgba(255,250,244,0)');
+        ctx.fillStyle = g;
+      } else ctx.fillStyle = 'rgba(255,248,240,.8)';
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  };
+  const start = () => { if (!running && !document.hidden) { running = true; requestAnimationFrame(tick); } };
+  document.addEventListener('visibilitychange', start);
+  addEventListener('resize', size);
+  size(); start();
+})();
+
+/* Profundidad en los regalos: el marco y la foto se mueven a ritmos distintos del scroll. */
+(() => {
+  if (reduceMotion) return;
+  const boxes = [...document.querySelectorAll('.gift__box')];
+  const pics = boxes.map(b => b.querySelector('.gift__pic'));
+  const tick = () => {
+    const vh = innerHeight;
+    boxes.forEach((b, i) => {
+      const r = b.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      const t = (r.top + r.height / 2 - vh / 2) / vh;      // -1..1 alrededor del centro de pantalla
+      b.style.transform = `translateY(${t * (i % 2 ? 26 : -26)}px)`;
+      const img = pics[i].querySelector('.foto');
+      if (img) img.style.transform = `translateY(${t * -7}%)`;
+    });
+    requestAnimationFrame(tick);
+  };
+  tick();
+})();
+
+/* El sobre: el scroll pasa los 7 cuadros del sobre abriéndose y luego la carta crece desde el papel del último cuadro.
+   Corre también con "reducir movimiento": los cuadros son solo opacidad; ahí la carta aparece con un fundido, sin desplazarse. */
+(() => {
+  const sec = document.querySelector('.letter');
+  const stage = sec.querySelector('.letter-stage');
+  const ask = sec.querySelector('.ask');
+  const env = sec.querySelector('.envelope');
+  const frames = [...env.querySelectorAll('img')];
+  const paper = sec.querySelector('.paper');
+  const view = sec.querySelector('.paper__view');
+  const text = sec.querySelector('.paper__text');
+  const mark = document.querySelector('.mark');
+  const snowEl = document.querySelector('.snow');
+
+  // cubic-bezier(x1,y1,x2,y2) resuelto por bisección: las curvas de Emil, sin aproximarlas.
+  const bez = (x1, y1, x2, y2) => t => {
+    if (t <= 0 || t >= 1) return t;
+    let lo = 0, hi = 1, u = t;
+    for (let i = 0; i < 24; i++) {
+      u = (lo + hi) / 2;
+      const x = 3*(1-u)*(1-u)*u*x1 + 3*(1-u)*u*u*x2 + u*u*u;
+      if (x < t) lo = u; else hi = u;
+    }
+    return 3*(1-u)*(1-u)*u*y1 + 3*(1-u)*u*u*y2 + u*u*u;
+  };
+  const inOut = bez(0.77, 0, 0.175, 1), out = bez(0.23, 1, 0.32, 1);
+  const seg = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
+  const mix = (a, b, t) => a + (b - a) * t;
+
+  // Rectángulo de la carta dentro del último cuadro (fracciones del cuadro 640x900).
+  const LETTER = { x: 0.25, y: 0.0822, w: 0.5031, h: 0.5 };
+  let travel, tx0, ty0, sx0, sy0, overflow;
+  const measure = () => {
+    const st = stage.getBoundingClientRect();
+    const E = { w: env.offsetWidth, h: env.offsetHeight };
+    const eLeft = st.width / 2 - E.w / 2, eTop = st.height * 0.56 - E.h / 2;
+    const F = { l: paper.offsetLeft, t: paper.offsetTop, w: paper.offsetWidth, h: paper.offsetHeight };
+    tx0 = eLeft + E.w * LETTER.x - F.l;
+    ty0 = eTop + E.h * LETTER.y - F.t;
+    sx0 = (E.w * LETTER.w) / F.w;
+    sy0 = (E.h * LETTER.h) / F.h;
+    overflow = Math.max(0, text.offsetHeight - view.offsetHeight);
+    travel = sec.offsetHeight - innerHeight;
+  };
+
+  let last = -1, cur = null;
+  const draw = () => {
+    const top = sec.getBoundingClientRect().top;
+    const target = travel > 0 ? Math.min(1, Math.max(0, -top / travel)) : 0;
+    cur = cur === null ? target : cur + (target - cur) * 0.18;
+    if (Math.abs(target - cur) < 0.0004) cur = target;
+    const p = cur;
+    if (p === last) return;
+    last = p;
+
+    const a = out(seg(p, 0.02, 0.08));               // la pregunta se va
+    const t = seg(p, 0.05, 0.5) * (frames.length - 1); // el sobre se abre, cuadro a cuadro
+    const x = inOut(seg(p, 0.5, 0.64));              // la carta se despliega
+    const e = out(seg(p, 0.5, 0.6));                 // el sobre se va
+    const r = seg(p, 0.68, 0.98);                    // lectura
+
+    ask.style.opacity = 1 - a;
+    ask.style.transform = reduceMotion ? '' : `translateY(${-16 * a}px)`;
+
+    const i = Math.floor(t), f = t - i;
+    frames.forEach((img, k) => { img.style.opacity = k === i ? 1 : k === i + 1 ? f : 0; });
+
+    env.style.opacity = 1 - e;
+    if (reduceMotion) {
+      paper.style.opacity = x;
+      paper.style.transform = '';
+    } else {
+      env.style.transform = `translateY(${e * 30}svh)`;
+      paper.style.opacity = p >= 0.5 ? 1 : 0;  // al aparecer cubre exacto el papel del último cuadro
+      paper.style.transform = `translate(${mix(tx0, 0, x)}px, ${mix(ty0, 0, x)}px) scale(${mix(sx0, 1, x)}, ${mix(sy0, 1, x)})`;
+    }
+    view.style.opacity = out(seg(p, 0.62, 0.68));
+    text.style.transform = `translateY(${-overflow * r}px)`;
+
+    mark.style.opacity = 1 - x;
+    if (snowEl) snowEl.style.opacity = 1 - 0.75 * x;
+  };
+
+  const loop = () => { draw(); requestAnimationFrame(loop); };
+  const remeasure = () => { measure(); last = -1; };
+  addEventListener('resize', remeasure);
+  document.fonts.ready.then(remeasure);
+  measure();
+  loop();
+})();
+</script>
+</body>
+</html>
